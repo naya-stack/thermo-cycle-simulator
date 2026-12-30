@@ -55,12 +55,12 @@ export const FLUID_DATABASE = {
 };
 
 export class ThermoEngine {
-  constructor(fluidKey = "WATER") {
-    this.fluid = FLUID_DATABASE[fluidKey];
+  constructor(fluidKey = "R134A") {
+    this.fluid = FLUID_DATABASE[fluidKey] || FLUID_DATABASE.WATER;
   }
 
   setFluid(fluidKey) {
-    this.fluid = FLUID_DATABASE[fluidKey];
+    this.fluid = FLUID_DATABASE[fluidKey] || FLUID_DATABASE.WATER;
   }
 
   // 1. Peng-Robinson Parameters (a, b, da/dT)
