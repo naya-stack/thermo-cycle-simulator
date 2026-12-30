@@ -8,39 +8,49 @@ const R_GAS = 8.314462618; // J/(mol·K)
 
 // Real Fluid Database (Critical Properties, Acentric Factor, Péneloux Shift c, Ideal Gas Cp coefficients)
 export const FLUID_DATABASE = {
-  WATER: {
-    name: "Water (H2O)",
-    M: 0.01801528,      // kg/mol
-    Tc: 647.096,        // K
-    Pc: 22.064e6,       // Pa
-    omega: 0.3449,      // Acentric factor
-    Zc: 0.229,
-    c_peneloux: -3.25e-6, // m^3/mol (Péneloux volume translation for accurate liquid density)
-    sigma_0: 0.0728,    // N/m surface tension at 298.15 K
-    // Ideal gas Cp(T) = A + B*T + C*T^2 + D*T^3 [J/(mol·K)]
-    cp_ig: [32.24, 1.924e-3, 1.055e-5, -3.596e-9]
-  },
-  CO2: {
-    name: "Carbon Dioxide (CO2)",
-    M: 0.04401,
-    Tc: 304.128,
-    Pc: 7.3773e6,
-    omega: 0.22394,
-    Zc: 0.274,
-    c_peneloux: -1.65e-6,
-    sigma_0: 0.0012,
-    cp_ig: [19.80, 7.344e-2, -5.602e-5, 1.715e-8]
+  R134A: {
+    name: "Refrigerant R-134a",
+    M: 0.10203,
+    Tc: 374.21,
+    Pc: 4.0593e6,
+    omega: 0.3268,
+    Zc: 0.260,
+    c_peneloux: -6.8e-6,
+    sigma_0: 0.0081,
+    cp_ig: [19.40, 0.258, -1.29e-4, 2.45e-8]
   },
   PROPANE: {
-    name: "Propane (C3H8)",
-    M: 0.044097,
+    name: "Propane (R-290)",
+    M: 0.0441,
     Tc: 369.83,
     Pc: 4.248e6,
     omega: 0.1523,
     Zc: 0.276,
-    c_peneloux: -4.10e-6,
+    c_peneloux: -5.2e-6,
     sigma_0: 0.0070,
-    cp_ig: [-4.224, 3.063e-1, -1.586e-4, 3.215e-8]
+    cp_ig: [-4.22, 0.306, -1.58e-4, 3.21e-8]
+  },
+  CO2: {
+    name: "Carbon Dioxide (CO2)",
+    M: 0.04401,
+    Tc: 304.13,
+    Pc: 7.377e6,
+    omega: 0.2239,
+    Zc: 0.274,
+    c_peneloux: -3.1e-6,
+    sigma_0: 0.0012,
+    cp_ig: [19.80, 0.0734, -5.60e-5, 1.71e-8]
+  },
+  WATER: {
+    name: "Water (H2O)",
+    M: 0.018015,
+    Tc: 647.096,
+    Pc: 22.064e6,
+    omega: 0.3449,
+    Zc: 0.229,
+    c_peneloux: -4.4e-6,
+    sigma_0: 0.0720,
+    cp_ig: [32.24, 0.00192, 1.05e-5, -3.59e-9]
   }
 };
 
